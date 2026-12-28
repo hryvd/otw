@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --otw-green: #00ff78;
+  --otw-green-shadow: #00994a;
+  --otw-cyan: #00d5ff;
+  --otw-cyan-shadow: #007a93;
+  --otw-amber: #ffb000;
+  --otw-amber-shadow: #9a6a00;
+  --otw-night: #07090d;
+  --otw-asphalt: #121821;
+  --otw-slate: #1a212c;
+}
+
+body {
+  font-family: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  background-color: #07090d;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.font-otw-script {
+  font-family: "Forte", var(--font-oleo), "Oleo Script", cursive;
+  font-weight: 400;
+}
+
+/* Chunky 3D tactile brand-kit buttons */
+.otw-btn-green {
+  background: #00ff78;
+  color: #07090d;
+  box-shadow: 0 7px 0 #00994a;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+.otw-btn-green:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 #00994a, 0 0 28px rgba(0, 255, 120, 0.32);
+}
+.otw-btn-green:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #00994a;
+}
+
+.otw-btn-cyan {
+  background: #00d5ff;
+  color: #07090d;
+  box-shadow: 0 7px 0 #007a93;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+.otw-btn-cyan:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 #007a93, 0 0 28px rgba(0, 213, 255, 0.32);
+}
+.otw-btn-cyan:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #007a93;
+}
+
+.otw-btn-amber {
+  background: #ffb000;
+  color: #07090d;
+  box-shadow: 0 7px 0 #9a6a00;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+.otw-btn-amber:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 #9a6a00, 0 0 28px rgba(255, 176, 0, 0.34);
+}
+.otw-btn-amber:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #9a6a00;
+}
+
+/* Signature road lane divider */
+.otw-road-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 48px,
+    transparent 48px,
+    transparent 90px
+  );
+  height: 5px;
+  opacity: 0.78;
+}
+
+@keyframes otw-dash-move {
+  from {
+    background-position-x: 0px;
+  }
+  to {
+    background-position-x: -90px;
+  }
+}
+
+.otw-road-dashes-animated {
+  animation: otw-dash-move 1.4s linear infinite;
+}
+
+/* Dark themed datetime-local icon invert */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.3);
+  cursor: pointer;
+}
