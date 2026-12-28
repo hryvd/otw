@@ -76,7 +76,7 @@ export const OTW_SERVICES: OtwService[] = [
     textColor: "#07090D",
     defaultDriveMode: "with-driver",
     lockDriveMode: false,
-    startingEstimate: 1800,
+    startingEstimate: 5000,
     estimateUnit: "/ trip",
     highlights: ["Flight-aware pickup buffer", "Fits big luggage & boxes", "24/7 dispatch"],
   },
@@ -148,8 +148,8 @@ export function calculateTripEstimate(params: {
   const days = Math.max(1, Math.ceil(rawHours / 24));
 
   let baseVehicleRate = 2500 * days;
-  if (params.serviceId === "sundo-hatid" && rawHours <= 8) {
-    baseVehicleRate = 1500;
+  if (params.serviceId === "sundo-hatid") {
+    baseVehicleRate = 4000 * days;
   } else if (rawHours <= 12) {
     baseVehicleRate = 1800;
   } else if (params.serviceId === "ganap-gala") {
@@ -157,11 +157,7 @@ export function calculateTripEstimate(params: {
   }
 
   const driverFeePhp =
-    params.driveMode === "with-driver"
-      ? params.serviceId === "sundo-hatid" && rawHours <= 8
-        ? 500
-        : 1000 * days
-      : 0;
+    params.driveMode === "with-driver" ? 1000 * days : 0;
 
   const estimatedTotalPhp = baseVehicleRate + driverFeePhp;
   const balanceOnPickupPhp = Math.max(0, estimatedTotalPhp - RESERVATION_FEE_PHP);
